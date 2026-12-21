@@ -11,7 +11,10 @@ const projectRoutes = require("./routes/projectRoutes");
 const app = express();
 
 app.use(cors({
-    origin: "http://localhost:5173"
+    origin: [
+        "http://localhost:5173",
+        "https://my-portfolio-five-brown-47.vercel.app"
+    ]
 }));
 
 app.use(express.json({
