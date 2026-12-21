@@ -30,7 +30,7 @@ function Home() {
                 </p>
 
                 <div className="hero-buttons">
-                    <a href="/projects" className="primary-btn">
+                    <a href="/Projects" className="primary-btn">
                         View My Work <ArrowRight size={18} />
                     </a>
 
