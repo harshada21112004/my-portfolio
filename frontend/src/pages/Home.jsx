@@ -34,7 +34,7 @@ function Home() {
                         View My Work <ArrowRight size={18} />
                     </a>
 
-                    <a href="/resume.pdf" className="secondary-btn" download>
+                    <a href="/Harshada_Resume.pdf" className="secondary-btn" download>
                         Download Resume <Download size={18} />
                     </a>
                 </div>

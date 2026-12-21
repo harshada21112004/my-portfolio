@@ -24,7 +24,7 @@ function AdminDashboard() {
             const token = sessionStorage.getItem("adminToken");
 
             const response = await fetch(
-                "http://localhost:5000/api/admin/messages",
+                "https://my-portfolio-backend-g766.onrender.com/api/admin/messages",
                 {
                     headers: {
                         Authorization: `Bearer ${token}`
@@ -51,7 +51,7 @@ function AdminDashboard() {
             setProjectError("");
 
             const response = await fetch(
-                "http://localhost:5000/api/projects"
+                "https://my-portfolio-backend-g766.onrender.com/api/projects"
             );
 
             const result = await response.json();
@@ -87,7 +87,7 @@ function AdminDashboard() {
             const formData = new FormData(e.target);
 
             const response = await fetch(
-                "http://localhost:5000/api/projects",
+                "https://my-portfolio-backend-g766.onrender.com/api/projects",
                 {
                     method: "POST",
                     headers: {
@@ -124,7 +124,7 @@ function AdminDashboard() {
             const formData = new FormData(e.target);
 
             const response = await fetch(
-                `http://localhost:5000/api/projects/${editingProject._id}`,
+                `https://my-portfolio-backend-g766.onrender.com/api/projects/${editingProject._id}`,
                 {
                     method: "PUT",
                     headers: {
@@ -161,7 +161,7 @@ function AdminDashboard() {
             const token = sessionStorage.getItem("adminToken");
 
             const response = await fetch(
-                `http://localhost:5000/api/projects/${id}`,
+                `https://my-portfolio-backend-g766.onrender.com/api/projects/${id}`,
                 {
                     method: "DELETE",
                     headers: {
@@ -197,7 +197,7 @@ function AdminDashboard() {
             const token = sessionStorage.getItem("adminToken");
 
             const response = await fetch(
-                `http://localhost:5000/api/admin/messages/${id}`,
+                `https://my-portfolio-backend-g766.onrender.com/api/admin/messages/${id}`,
                 {
                     method: "DELETE",
                     headers: {
@@ -225,7 +225,7 @@ function AdminDashboard() {
             const token = sessionStorage.getItem("adminToken");
 
             const response = await fetch(
-                `http://localhost:5000/api/admin/messages/${id}/read`,
+                `https://my-portfolio-backend-g766.onrender.com/api/admin/messages/${id}/read`,
                 {
                     method: "PATCH",
                     headers: {
