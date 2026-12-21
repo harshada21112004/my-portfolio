@@ -10,6 +10,7 @@ function Projects() {
     const [projects, setProjects] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+    const [expandedProjects, setExpandedProjects] = useState([]);
 
     useEffect(() => {
         const fetchProjects = async () => {
@@ -35,6 +36,14 @@ function Projects() {
 
         fetchProjects();
     }, []);
+
+    const toggleReadMore = (id) => {
+        setExpandedProjects((prev) =>
+            prev.includes(id)
+                ? prev.filter((projectId) => projectId !== id)
+                : [...prev, id]
+        );
+    };
 
     return (
         <section className="projects-section container">
@@ -62,53 +71,65 @@ function Projects() {
 
             <div className="projects-grid">
 
-                {projects.map((project) => (
+                {projects.map((project) => {
+                    const isExpanded = expandedProjects.includes(project._id);
 
-                    <div className="project-card" key={project._id}>
+                    return (
+                        <div className="project-card" key={project._id}>
 
-                        <div className="project-icon">
-                            <Code2 size={30} />
-                        </div>
+                            <div className="project-icon">
+                                <Code2 size={30} />
+                            </div>
 
-                        {project.image && (
-                            <img
-                                src={project.image}
-                                alt={project.title}
-                                className="project-image"
-                            />
-                        )}
-
-                        <h2>{project.title}</h2>
-
-                        <p>{project.description}</p>
-
-                        <div className="project-technologies">
-                            {project.technologies.map((tech, index) => (
-                                <span key={index}>{tech}</span>
-                            ))}
-                        </div>
-
-                        <div className="project-footer">
-
-                            {project.githubLink && (
-                                <a
-                                    href={project.githubLink}
-                                    target="_blank"
-                                    rel="noreferrer"
-                                    className="github-btn"
-                                >
-                                    <Code2 size={18} />
-                                    View Source Code
-                                    <ExternalLink size={15} />
-                                </a>
+                            {project.image && (
+                                <img
+                                    src={project.image}
+                                    alt={project.title}
+                                    className="project-image"
+                                />
                             )}
 
+                            <h2>{project.title}</h2>
+
+                            <p className={`project-description ${isExpanded ? "expanded" : ""}`}>
+                                {project.description}
+                            </p>
+
+                            {project.description?.length > 150 && (
+                                <button
+                                    className="read-more-btn"
+                                    onClick={() => toggleReadMore(project._id)}
+                                >
+                                    {isExpanded ? "Show Less" : "Read More"}
+                                </button>
+                            )}
+
+                            <div className="project-technologies">
+                                {project.technologies.map((tech, index) => (
+                                    <span key={index}>{tech}</span>
+                                ))}
+                            </div>
+
+                            <div className="project-footer">
+
+                                {project.githubLink && (
+                                    <a
+                                        href={project.githubLink}
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        className="github-btn"
+                                    >
+                                        <Code2 size={18} />
+                                        View Source Code
+                                        <ExternalLink size={15} />
+                                    </a>
+                                )}
+
+                            </div>
 
                         </div>
-
-                    </div>
-
-                ))}
+                    );
+                })}
 
             </div>
 
